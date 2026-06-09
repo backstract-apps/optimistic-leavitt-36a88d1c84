@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: optimistic-leavitt-36a88d1c84-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-9693e9-coll-7681049e6a2d493387b171e243fee5d7/ # e.g. /infallible-naveen-... optimistic-leavitt-36a88d1c84/
+  scaleTargetRef:
+    name: optimistic-leavitt-36a88d1c84-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: optimistic-leavitt-36a88d1c84-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
